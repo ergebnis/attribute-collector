@@ -26,8 +26,8 @@ final class TraversingAttributeFromFinderCollector implements AttributeFromFinde
 
         try {
             $constructsFromSplFileInfo = $constructFromFinderCollector->collectFromFinder($finder);
-        } catch (Classy\Exception\FileCouldNotBeParsed $exception) {
-            throw Exception\FinderContainsFileThatCouldNotBeParsed::withMessage($exception->getMessage());
+        } catch (Classy\Exception\FileCouldNotBeParsed $fileCouldNotBeParsed) {
+            throw Exception\FinderContainsFileThatCouldNotBeParsed::withMessage($fileCouldNotBeParsed->getMessage());
         }
 
         $classNames = \array_map(static function (Classy\ConstructFromSplFileInfo $construct): Name\ClassName {
