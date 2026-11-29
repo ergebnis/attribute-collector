@@ -29,15 +29,11 @@ final class TraversingAttributeFromLocationCollector implements AttributeFromLoc
 
         foreach ($locations as $location) {
             $collectedAttributes = match ($location::class) {
-                Location\ClassLocation::class => self::collectFromClassLocation(
-                    $location,
-                    $visitedLocationCollection,
-                ),
                 Location\ClassConstantLocation::class => self::collectFromClassConstantLocation(
                     $location,
                     $visitedLocationCollection,
                 ),
-                Location\ClassPropertyLocation::class => self::collectFromClassPropertyLocation(
+                Location\ClassLocation::class => self::collectFromClassLocation(
                     $location,
                     $visitedLocationCollection,
                 ),
@@ -46,6 +42,10 @@ final class TraversingAttributeFromLocationCollector implements AttributeFromLoc
                     $visitedLocationCollection,
                 ),
                 Location\ClassMethodParameterLocation::class => self::collectFromClassMethodParameterLocation(
+                    $location,
+                    $visitedLocationCollection,
+                ),
+                Location\ClassPropertyLocation::class => self::collectFromClassPropertyLocation(
                     $location,
                     $visitedLocationCollection,
                 ),

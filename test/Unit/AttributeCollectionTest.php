@@ -68,16 +68,16 @@ final class AttributeCollectionTest extends Framework\TestCase
     public function testCreateReturnsCollectionWhenAttributesAreArrayOfAttributes(): void
     {
         $attributes = [
-            'foo' => Attribute::create(
-                Location\ClassLocation::create(Name\ClassName::fromString(Test\Fixture\ClassUsingAttributeWithoutParameters::class)),
-                new Test\Fixture\AttributeWithoutParameters(),
-            ),
             'bar' => Attribute::create(
                 Location\ClassLocation::create(Name\ClassName::fromString(Test\Fixture\ClassUsingAttributeWithParameters::class)),
                 new Test\Fixture\AttributeWithParameters(
                     'foo',
                     1,
                 ),
+            ),
+            'foo' => Attribute::create(
+                Location\ClassLocation::create(Name\ClassName::fromString(Test\Fixture\ClassUsingAttributeWithoutParameters::class)),
+                new Test\Fixture\AttributeWithoutParameters(),
             ),
         ];
 
